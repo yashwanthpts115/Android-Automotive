@@ -1,0 +1,58 @@
+<resources>
+    <string name="app_name">EV_Dashboard</string>
+
+    <!-- Top Bar -->
+    <string name="top_bar_title">VOLT / EV</string>
+    <string name="top_bar_status" translatable="false">10:30 • LTE • 24°C</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard" translatable="false">Dashboard</string>
+    <string name="nav_battery" translatable="false">Battery</string>
+    <string name="nav_trips" translatable="false">Trips</string>
+    <string name="nav_status" translatable="false">Status</string>
+
+    <!-- Dashboard Screen -->
+    <string name="dashboard_title" translatable="false">Drive overview</string>
+    <string name="dashboard_subtitle" translatable="false">Live vehicle metrics and quick status</string>
+    <string name="current_speed_title" translatable="false">CURRENT SPEED</string>
+    <string name="current_speed_unit" translatable="false">km/h</string>
+    <string name="drive_mode_d" translatable="false">DRIVE • D</string>
+
+    <string name="battery_level_title" translatable="false">BATTERY LEVEL</string>
+    <string name="estimated_range" translatable="false">Estimated range</string>
+
+    <string name="trip_today_title" translatable="false">TRIP TODAY</string>
+    <string name="unit_km" translatable="false">km</string>
+
+    <string name="vehicle_health_title" translatable="false">VEHICLE HEALTH</string>
+    <string name="status_all_normal" translatable="false">ALL NORMAL</string>
+    <string name="status_doors_locked" translatable="false">Doors locked</string>
+    <string name="status_tyres_ok" translatable="false">Tyres OK</string>
+
+    <!-- Battery Screen -->
+    <string name="battery_title" translatable="false">Battery &amp; charging</string>
+    <string name="battery_subtitle" translatable="false">Energy, range and charging controls</string>
+    <string name="state_of_charge_title" translatable="false">STATE OF CHARGE</string>
+    <string name="charging_off" translatable="false">CHARGING OFF</string>
+    <string name="charging_status_title" translatable="false">CHARGING STATUS</string>
+    <string name="charging_not_connected" translatable="false">Not connected</string>
+    <string name="connect_cable_hint" translatable="false">Connect cable to begin charging</string>
+    <string name="status_idle" translatable="false">IDLE</string>
+    <string name="charging_limit_title" translatable="false">CHARGING LIMIT</string>
+    <string name="charging_limit_recommendation" translatable="false">Recommended for daily charging</string>
+    <string name="remaining_format" translatable="false">%d km remaining</string>
+
+    <!-- Trip Screen -->
+    <string name="trip_title" translatable="false">Trip analytics</string>
+    <string name="trip_subtitle" translatable="false">Recent drives and efficiency trends</string>
+    <string name="todays_trip_title" translatable="false">TODAY\'S TRIP</string>
+    <string name="recent_trips_title" translatable="false">RECENT TRIPS</string>
+    <string name="weekly_distance_title" translatable="false">WEEKLY DISTANCE</string>
+
+    <!-- Status Screen -->
+    <string name="status_header_title" translatable="false">Vehicle status</string>
+    <string name="status_header_subtitle" translatable="false">Safety and vehicle condition</string>
+    <string name="vehicle_check_title" translatable="false">VEHICLE CHECK</string>
+    <string name="all_systems_ok" translatable="false">ALL SYSTEMS OK</string>
+    <string name="tyre_pressure_title" translatable="false">TYRE PRESSURE</string>
+</resources>

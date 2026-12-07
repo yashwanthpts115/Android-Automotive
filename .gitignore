@@ -1,0 +1,17 @@
+# Build and IDE generated files
+*.iml
+.gradle
+/local.properties
+local.properties
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+.kotlin/
+
+# Android Studio / IntelliJ IDEA settings
+.idea/
+
+# Explicitly track Agent Mode skills and governance framework
+!.agents/
