@@ -23,18 +23,18 @@ data class DashboardUiState(
     val isDoorsLocked: Boolean = true,
     val isTyresOk: Boolean = true,
 
-    // Battery Screen Telemetry
+
     val chargingStatus: String = "Not connected",
     val isConnected: Boolean = false,
     val chargingLimitPercent: Int = 80,
 
-    // Tyre Pressures
+
     val frontLeftTyre: TyrePressureData = TyrePressureData("Front left", "35 PSI"),
     val frontRightTyre: TyrePressureData = TyrePressureData("Front right", "35 PSI"),
     val rearLeftTyre: TyrePressureData = TyrePressureData("Rear left", "34 PSI"),
     val rearRightTyre: TyrePressureData = TyrePressureData("Rear right", "35 PSI"),
 
-    // Vehicle Check Items
+
     val vehicleCheckItems: List<VehicleCheckItem> = listOf(
         VehicleCheckItem("Doors & windows", "Closed"),
         VehicleCheckItem("Exterior lights", "Auto"),
@@ -42,7 +42,6 @@ data class DashboardUiState(
         VehicleCheckItem("Brake system", "Normal")
     ),
 
-    // Trip Analytics
     val todayTripDistance: String = "24.5 km",
     val todayTripDurationEnergy: String = "42 min • 7.2 kWh",
     val weeklyDistances: List<DayDistance> = listOf(

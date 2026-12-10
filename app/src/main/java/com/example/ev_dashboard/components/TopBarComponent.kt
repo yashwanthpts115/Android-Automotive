@@ -30,15 +30,12 @@ fun TopBarComponent(
             .fillMaxWidth()
             .background(BackgroundBlue)
     ) {
-        // Cyan accent line at the top
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(4.dp)
                 .background(RockBlue)
         )
-
-        // Compact Top Bar Row
         Row(
             modifier = Modifier
                 .fillMaxWidth()

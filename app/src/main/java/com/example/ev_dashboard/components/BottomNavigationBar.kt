@@ -68,8 +68,6 @@ fun BottomNavigationBar(
                 ),
                 label = "indicatorOffset"
             )
-
-            // Top 3.dp RockBlue indicator line sliding smoothly to the selected tab
             Box(
                 modifier = Modifier
                     .offset { IntOffset(x = indicatorOffset.roundToPx(), y = 0) }
@@ -84,8 +82,6 @@ fun BottomNavigationBar(
                         .background(RockBlue)
                 )
             }
-
-            // Navigation Tabs
             Row(
                 modifier = Modifier.fillMaxSize()
             ) {
