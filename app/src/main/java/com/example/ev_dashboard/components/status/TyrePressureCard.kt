@@ -13,27 +13,25 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.ev_dashboard.R
 import com.example.ev_dashboard.ui.theme.CurrentSpeedTextCLR
 import com.example.ev_dashboard.ui.theme.DarkMidnightBlue
 
 data class TyrePressureData(
     val position: String,
     val pressure: String,
+    val isCriticalLow: Boolean = false
 )
 
 @Composable
 fun TyrePressureCard(
-    modifier: Modifier,
-    frontLeft: TyrePressureData = TyrePressureData("Front left", "35 PSI"),
-    frontRight: TyrePressureData = TyrePressureData("Front right", "35 PSI"),
-    rearLeft: TyrePressureData = TyrePressureData("Rear left", "34 PSI"),
-    rearRight: TyrePressureData = TyrePressureData("Rear right", "35 PSI")
+    modifier: Modifier = Modifier,
+    frontLeft: TyrePressureData = TyrePressureData("Front left", "--"),
+    frontRight: TyrePressureData = TyrePressureData("Front right", "--"),
+    rearLeft: TyrePressureData = TyrePressureData("Rear left", "--"),
+    rearRight: TyrePressureData = TyrePressureData("Rear right", "--")
 ) {
     Column(
         modifier = modifier
@@ -43,7 +41,7 @@ fun TyrePressureCard(
         verticalArrangement = Arrangement.SpaceBetween
     ) {
         Text(
-            text = stringResource(R.string.tyre_pressure_title),
+            text = "TYRE PRESSURE",
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             color = CurrentSpeedTextCLR

@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ev_dashboard.ui.theme.DriveDText
 import com.example.ev_dashboard.viewmodel.DashboardViewModel
 
 @Composable
@@ -23,6 +24,12 @@ fun VehicleStatusScreen(
     viewModel: DashboardViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val hasWarnings = uiState.vehicleCheckItems.any { it.isWarning || it.statusColor != DriveDText }
+    val systemStatusText = if (hasWarnings) {
+        "ATTENTION REQUIRED"
+    } else {
+        "ALL SYSTEMS OK"
+    }
 
     Column(
         modifier = modifier
@@ -30,7 +37,7 @@ fun VehicleStatusScreen(
         VehicleStatusHeader(
             modifier = Modifier
                 .padding(
-                    start = 24.5.dp,
+                    start = 24.dp,
                     top = 3.dp
                 )
                 .height(57.dp)
@@ -40,9 +47,9 @@ fun VehicleStatusScreen(
         Row(
             modifier = Modifier
                 .padding(
-                    start = 24.5.dp,
+                    start = 24.dp,
                     top = 16.dp,
-                    end = 24.5.dp
+                    end = 24.dp
                 )
                 .fillMaxWidth()
                 .height(257.dp),
@@ -50,6 +57,7 @@ fun VehicleStatusScreen(
             horizontalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             VehicleCheckCard(
+                systemStatusText = systemStatusText,
                 items = uiState.vehicleCheckItems,
                 modifier = Modifier
                     .weight(1f)

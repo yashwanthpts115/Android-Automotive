@@ -146,10 +146,11 @@ fun CurrentSpeedCard(
                     top = 3.dp,
                     bottom = 3.dp
                 )
-                .width(110.dp)
+                .widthIn(min = 110.dp)
                 .height(24.dp)
                 .clip(RoundedCornerShape(20.dp))
                 .background(DriveD)
+                .padding(horizontal = 12.dp)
                 .let {
                     if (onButtonClick != null) {
                         it.clickable(onClick = onButtonClick)

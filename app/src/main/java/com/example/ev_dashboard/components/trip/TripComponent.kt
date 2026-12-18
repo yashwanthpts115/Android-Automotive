@@ -13,10 +13,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.ev_dashboard.R
 import com.example.ev_dashboard.components.TopComponent
 import com.example.ev_dashboard.viewmodel.DashboardViewModel
 
@@ -31,11 +29,11 @@ fun TripComponent(
         modifier = modifier
     ) {
         TopComponent(
-            topComponentTitle = stringResource(R.string.trip_title),
-            topComponentSubTitle = stringResource(R.string.trip_subtitle),
+            topComponentTitle = "Trip analytics",
+            topComponentSubTitle = "Recent drives and efficiency trends",
             modifier = Modifier
                 .padding(
-                    start = 24.5.dp,
+                    start = 24.dp,
                     top = 3.dp
                 )
                 .height(57.dp)
@@ -45,9 +43,9 @@ fun TripComponent(
         Row(
             modifier = Modifier
                 .padding(
-                    start = 24.5.dp,
+                    start = 24.dp,
                     top = 16.dp,
-                    end = 24.5.dp
+                    end = 24.dp
                 )
                 .fillMaxWidth()
                 .height(257.dp),

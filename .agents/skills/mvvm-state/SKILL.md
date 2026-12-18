@@ -62,3 +62,10 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
 ## 3. Composable Collection
 * Collect state in Composables using `val uiState by viewModel.uiState.collectAsState()`.
 * Pass state values down to leaf cards as primitive props or state data classes.
+
+---
+
+## 4. Shared Activity Scope & Derived State Lessons
+* **Single Shared ViewModel Instance:** Instantiate `DashboardViewModel` once in [MainActivity.kt](file:///C:/Users/Acer/AndroidStudioProjects/EV_Dashboard/app/src/main/java/com/example/ev_dashboard/MainActivity.kt) and pass it into `AppNavHost` so `TopBarComponent` and all 4 screens share one `CarRepository` Binder connection.
+* **Derive Composite State in ViewModel:** Compute combined state flags (such as `isTyresOk` and `vehicleHealthStatus = resolveVehicleHealthStatus(isDoorsLocked, isTyresOk)`) inside `_uiState.update { ... }` rather than duplicating logic in leaf Composables.
+* **No Unbacked Telemetry Mutators:** Avoid exposing local mutators (like `updateSpeed`) that bypass VHAL repositories for hardware-owned telemetry. Keep only verified UI controls (such as `updateChargingLimit` and `cycleDriveMode`).

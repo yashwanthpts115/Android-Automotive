@@ -15,17 +15,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.ev_dashboard.ui.theme.CriticalWarningRed
+import com.example.ev_dashboard.ui.theme.MutedLabelText
+import com.example.ev_dashboard.ui.theme.TyreBoxBackground
 
 @Composable
 fun TyrePressureItemBox(
     position: String,
     pressure: String,
-    modifier: Modifier
+    modifier: Modifier = Modifier,
+    isCriticalLow: Boolean = false
 ) {
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xFF20324B))
+            .background(TyreBoxBackground)
             .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
         Column(
@@ -35,13 +39,13 @@ fun TyrePressureItemBox(
             Text(
                 text = position,
                 fontSize = 13.sp,
-                color = Color(0xFF9EADC4)
+                color = MutedLabelText
             )
             Text(
                 text = pressure,
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.White
+                color = if (isCriticalLow) CriticalWarningRed else Color.White
             )
         }
     }

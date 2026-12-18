@@ -6,10 +6,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.ev_dashboard.R
 import com.example.ev_dashboard.components.TopComponent
 import com.example.ev_dashboard.ui.theme.RockBlue
 import com.example.ev_dashboard.viewmodel.DashboardViewModel
@@ -29,11 +27,11 @@ fun DashboardComponent(
     ) {
 
         TopComponent(
-            topComponentTitle = stringResource(R.string.dashboard_title),
-            topComponentSubTitle = stringResource(R.string.dashboard_subtitle),
+            topComponentTitle = "Drive overview",
+            topComponentSubTitle = "Live vehicle metrics and quick status",
             modifier = Modifier
                 .padding(
-                    start = 24.5.dp,
+                    start = 24.dp,
                     top = 4.dp
                 )
                 .height(52.dp)
@@ -43,9 +41,9 @@ fun DashboardComponent(
         Row(
             modifier = Modifier
                 .padding(
-                    start = 24.5.dp,
+                    start = 24.dp,
                     top = 16.dp,
-                    end = 24.5.dp
+                    end = 24.dp
                 )
                 .fillMaxWidth()
                 .height(257.dp),
@@ -54,8 +52,8 @@ fun DashboardComponent(
 
             CurrentSpeedCard(
                 speed = uiState.speedKmh,
-                title = stringResource(R.string.current_speed_title),
-                unit = stringResource(R.string.current_speed_unit),
+                title = "CURRENT SPEED",
+                unit = "km/h",
                 buttonTitle = uiState.driveMode.label,
                 arcColor = RockBlue,
                 onButtonClick = { viewModel.cycleDriveMode() },
@@ -98,6 +96,9 @@ fun DashboardComponent(
                             .fillMaxHeight()
                     )
                     VehicleHealthCard(
+                        healthStatus = uiState.vehicleHealthStatus,
+                        isDoorsLocked = uiState.isDoorsLocked,
+                        isTyresOk = uiState.isTyresOk,
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()

@@ -22,6 +22,7 @@ data class DashboardUiState(
     val vehicleHealthStatus: String = "ALL NORMAL",
     val isDoorsLocked: Boolean = true,
     val isTyresOk: Boolean = true,
+    val outsideTemperatureText: String = "--°C",
 
 
     val chargingStatus: String = "Not connected",
@@ -29,10 +30,10 @@ data class DashboardUiState(
     val chargingLimitPercent: Int = 80,
 
 
-    val frontLeftTyre: TyrePressureData = TyrePressureData("Front left", "35 PSI"),
-    val frontRightTyre: TyrePressureData = TyrePressureData("Front right", "35 PSI"),
-    val rearLeftTyre: TyrePressureData = TyrePressureData("Rear left", "34 PSI"),
-    val rearRightTyre: TyrePressureData = TyrePressureData("Rear right", "35 PSI"),
+    val frontLeftTyre: TyrePressureData = TyrePressureData("Front left", "--"),
+    val frontRightTyre: TyrePressureData = TyrePressureData("Front right", "--"),
+    val rearLeftTyre: TyrePressureData = TyrePressureData("Rear left", "--"),
+    val rearRightTyre: TyrePressureData = TyrePressureData("Rear right", "--"),
 
 
     val vehicleCheckItems: List<VehicleCheckItem> = listOf(

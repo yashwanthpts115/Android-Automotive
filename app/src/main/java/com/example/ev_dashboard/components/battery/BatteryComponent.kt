@@ -12,10 +12,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.ev_dashboard.R
 import com.example.ev_dashboard.components.TopComponent
 import com.example.ev_dashboard.components.dashboard.CurrentSpeedCard
 import com.example.ev_dashboard.ui.theme.ChargeArcColor
@@ -33,11 +31,11 @@ fun BatteryComponent(
     ) {
 
         TopComponent(
-            topComponentTitle = stringResource(R.string.battery_title),
-            topComponentSubTitle = stringResource(R.string.battery_subtitle),
+            topComponentTitle = "Battery & charging",
+            topComponentSubTitle = "Energy, range and charging controls",
             modifier = Modifier
                 .padding(
-                    start = 24.5.dp,
+                    start = 24.dp,
                     top = 3.dp
                 )
                 .height(57.dp)
@@ -47,9 +45,9 @@ fun BatteryComponent(
         Row(
             modifier = Modifier
                 .padding(
-                    start = 24.5.dp,
+                    start = 24.dp,
                     top = 16.dp,
-                    end = 24.5.dp
+                    end = 24.dp
                 )
                 .fillMaxWidth()
                 .height(257.dp),
@@ -61,9 +59,9 @@ fun BatteryComponent(
                 modifier = Modifier
                     .width(427.dp)
                     .height(257.dp),
-                title = stringResource(R.string.state_of_charge_title),
-                unit = stringResource(R.string.remaining_format, uiState.estimatedRangeKm),
-                buttonTitle = stringResource(R.string.charging_off),
+                title = "STATE OF CHARGE",
+                unit = "${uiState.estimatedRangeKm} km remaining",
+                buttonTitle = uiState.chargingStatus.uppercase(),
                 arcColor = ChargeArcColor
             )
 
@@ -77,6 +75,7 @@ fun BatteryComponent(
             ) {
                 CurrentChargingStatus(
                     chargingStatus = uiState.chargingStatus,
+                    isConnected = uiState.isConnected,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(117.dp)
@@ -87,6 +86,7 @@ fun BatteryComponent(
 
                 ChargingLimitCard(
                     batteryLevel = uiState.chargingLimitPercent,
+                    onLimitChange = viewModel::updateChargingLimit,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(125.dp)

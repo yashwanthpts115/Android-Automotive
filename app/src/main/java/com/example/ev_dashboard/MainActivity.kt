@@ -14,14 +14,19 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.example.ev_dashboard.components.BottomBarComponent
 import com.example.ev_dashboard.components.TopBarComponent
+import com.example.ev_dashboard.components.rememberLiveTopBarStatus
 import com.example.ev_dashboard.navigation.AppNavHost
 import com.example.ev_dashboard.ui.theme.BackgroundBlue
 import com.example.ev_dashboard.ui.theme.EV_DashboardTheme
+import com.example.ev_dashboard.viewmodel.DashboardViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,11 +35,17 @@ class MainActivity : ComponentActivity() {
         setContent {
             EV_DashboardTheme {
                 val navController = rememberNavController()
+                val dashboardViewModel: DashboardViewModel = viewModel()
+                val uiState by dashboardViewModel.uiState.collectAsState()
+                val topBarStatus = rememberLiveTopBarStatus(
+                    outsideTemperatureText = uiState.outsideTemperatureText,
+                )
 
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     topBar = {
                         TopBarComponent(
+                            statusText = topBarStatus,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .statusBarsPadding()
@@ -59,6 +70,7 @@ class MainActivity : ComponentActivity() {
                         ) {
                             AppNavHost(
                                 navController = navController,
+                                dashboardViewModel = dashboardViewModel,
                                 modifier = Modifier.fillMaxSize()
                             )
                         }

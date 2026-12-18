@@ -10,21 +10,33 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.ev_dashboard.R
+import com.example.ev_dashboard.ui.theme.CardSurfaceBlue
+import com.example.ev_dashboard.ui.theme.CardTitleText
+import com.example.ev_dashboard.ui.theme.HealthyBadgeBackground
+import com.example.ev_dashboard.ui.theme.HealthyBadgeText
+import com.example.ev_dashboard.ui.theme.WarningBadgeBackground
+import com.example.ev_dashboard.ui.theme.WarningTextRed
 
 @Composable
 fun VehicleHealthCard(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    healthStatus: String = "ALL NORMAL",
+    isDoorsLocked: Boolean = true,
+    isTyresOk: Boolean = true,
 ) {
+    val isAllNormal = isDoorsLocked && isTyresOk && healthStatus.equals("ALL NORMAL", ignoreCase = true)
+    val badgeBackground = if (isAllNormal) HealthyBadgeBackground else WarningBadgeBackground
+    val badgeTextColor = if (isAllNormal) HealthyBadgeText else WarningTextRed
+    val doorsText = if (isDoorsLocked) "Doors locked" else "Doors unlocked"
+    val tyresText = if (isTyresOk) "Tyres OK" else "Check tyres"
 
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFF18263D))
+            .background(CardSurfaceBlue)
             .padding(
                 horizontal = 20.dp,
                 vertical = 12.dp
@@ -33,26 +45,27 @@ fun VehicleHealthCard(
     ) {
 
         Text(
-            text = stringResource(R.string.vehicle_health_title),
+            text = "VEHICLE HEALTH",
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFFB8C5D9)
+            color = CardTitleText
         )
 
         Box(
             modifier = Modifier
-                .width(112.dp)
+                .widthIn(min = 112.dp)
                 .height(22.dp)
                 .clip(RoundedCornerShape(50.dp))
-                .background(Color(0xFF204743)),
+                .background(badgeBackground)
+                .padding(horizontal = 12.dp),
             contentAlignment = Alignment.Center
         ) {
 
             Text(
-                text = stringResource(R.string.status_all_normal),
+                text = healthStatus,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF65DDB7)
+                color = badgeTextColor
             )
         }
 
@@ -61,15 +74,15 @@ fun VehicleHealthCard(
         ) {
 
             Text(
-                text = stringResource(R.string.status_doors_locked),
+                text = doorsText,
                 fontSize = 13.sp,
-                color = Color.White
+                color = if (isDoorsLocked) Color.White else WarningTextRed
             )
 
             Text(
-                text = stringResource(R.string.status_tyres_ok),
+                text = tyresText,
                 fontSize = 13.sp,
-                color = Color.White
+                color = if (isTyresOk) Color.White else WarningTextRed
             )
         }
     }

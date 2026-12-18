@@ -12,11 +12,11 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun TyrePressureGrid(
-    modifier: Modifier ,
-    frontLeft: TyrePressureData = TyrePressureData("Front left", "35 PSI"),
-    frontRight: TyrePressureData = TyrePressureData("Front right", "35 PSI"),
-    rearLeft: TyrePressureData = TyrePressureData("Rear left", "34 PSI"),
-    rearRight: TyrePressureData = TyrePressureData("Rear right", "35 PSI")
+    modifier: Modifier = Modifier,
+    frontLeft: TyrePressureData = TyrePressureData("Front left", "--"),
+    frontRight: TyrePressureData = TyrePressureData("Front right", "--"),
+    rearLeft: TyrePressureData = TyrePressureData("Rear left", "--"),
+    rearRight: TyrePressureData = TyrePressureData("Rear right", "--")
 ) {
     Column(
         modifier = modifier
@@ -31,14 +31,15 @@ fun TyrePressureGrid(
             TyrePressureItemBox(
                 position = frontLeft.position,
                 pressure = frontLeft.pressure,
+                isCriticalLow = frontLeft.isCriticalLow,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-
             )
             TyrePressureItemBox(
                 position = frontRight.position,
                 pressure = frontRight.pressure,
+                isCriticalLow = frontRight.isCriticalLow,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
@@ -52,6 +53,7 @@ fun TyrePressureGrid(
             TyrePressureItemBox(
                 position = rearLeft.position,
                 pressure = rearLeft.pressure,
+                isCriticalLow = rearLeft.isCriticalLow,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
@@ -59,6 +61,7 @@ fun TyrePressureGrid(
             TyrePressureItemBox(
                 position = rearRight.position,
                 pressure = rearRight.pressure,
+                isCriticalLow = rearRight.isCriticalLow,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()

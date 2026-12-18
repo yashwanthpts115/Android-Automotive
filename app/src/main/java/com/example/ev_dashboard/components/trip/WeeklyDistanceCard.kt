@@ -19,12 +19,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.ev_dashboard.R
 import com.example.ev_dashboard.ui.theme.CurrentSpeedTextCLR
 import com.example.ev_dashboard.ui.theme.DarkMidnightBlue
 import com.example.ev_dashboard.ui.theme.RockBlue
@@ -48,7 +46,7 @@ fun WeeklyDistanceCard(
             )
     ) {
         Text(
-            text = stringResource(R.string.weekly_distance_title),
+            text = "WEEKLY DISTANCE",
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             color = CurrentSpeedTextCLR

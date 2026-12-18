@@ -16,13 +16,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.ev_dashboard.R
-import com.example.ev_dashboard.ui.theme.DarkMidnightBlue
+import com.example.ev_dashboard.ui.theme.BatteryAccentGreen
 import com.example.ev_dashboard.ui.theme.CurrentSpeedTextCLR
+import com.example.ev_dashboard.ui.theme.DarkMidnightBlue
+import com.example.ev_dashboard.ui.theme.ProgressTrackColor
 import com.example.ev_dashboard.ui.theme.lightTextColor
 
 @Composable
@@ -45,7 +45,7 @@ fun CurrentBatteryCard(
     ) {
 
         Text(
-            text = stringResource(R.string.battery_level_title),
+            text = "BATTERY LEVEL",
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             color = CurrentSpeedTextCLR
@@ -61,7 +61,7 @@ fun CurrentBatteryCard(
                 text = "$batteryLevel%",
                 fontSize = 45.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF70E1BC)
+                color = BatteryAccentGreen
             )
 
             Column(
@@ -70,14 +70,14 @@ fun CurrentBatteryCard(
             ) {
 
                 Text(
-                    text = "$estimatedRange ${stringResource(R.string.unit_km)}",
+                    text = "$estimatedRange km",
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
                 )
 
                 Text(
-                    text = stringResource(R.string.estimated_range),
+                    text = "Estimated range",
                     fontSize = 11.sp,
                     color = lightTextColor
                 )
@@ -90,14 +90,14 @@ fun CurrentBatteryCard(
                 .fillMaxWidth()
                 .height(7.dp)
                 .clip(RoundedCornerShape(20.dp))
-                .background(Color(0xFF34445A))
+                .background(ProgressTrackColor)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxHeight()
                     .fillMaxWidth(progress)
                     .clip(RoundedCornerShape(20.dp))
-                    .background(Color(0xFF70E1BC))
+                    .background(BatteryAccentGreen)
             )
         }
     }

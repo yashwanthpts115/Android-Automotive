@@ -20,7 +20,7 @@ class SpeedRepository {
     private val speedCallback = object : CarPropertyManager.CarPropertyEventCallback {
         override fun onChangeEvent(event: CarPropertyValue<*>) {
             if (event.propertyId == VehiclePropertyIds.PERF_VEHICLE_SPEED) {
-                val rawVal = (event.value as? Float) ?: (event.value as? Number)?.toFloat() ?: return
+                val rawVal = (event.value as? Number)?.toFloat() ?: return
                 val kmh = convertMsToKmh(rawVal)
                 Log.d(TAG, "VHAL Event - PERF_VEHICLE_SPEED changed: $kmh km/h (raw: $rawVal m/s)")
                 _currentSpeedKmh.value = kmh

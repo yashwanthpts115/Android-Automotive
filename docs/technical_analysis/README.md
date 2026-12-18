@@ -1,0 +1,19 @@
+# EV_Dashboard Technical Analysis & Architecture Documentation
+
+Complete, source-verified technical documentation for **EV_Dashboard** (`com.example.ev_dashboard`), generated strictly from inspecting the existing repository without modifying any application source files or build configuration.
+
+---
+
+## Document Index & Deliverables Map
+
+| Document | Topics Covered | Deliverables Mapped |
+| :--- | :--- | :--- |
+| [01-project-and-ui-architecture.md](file:///C:/Users/Acer/AndroidStudioProjects/EV_Dashboard/docs/technical_analysis/01-project-and-ui-architecture.md) | Complete folder structure, package responsibilities, **Mermaid Architecture Diagram**, screen-by-screen UI breakdown (Dashboard, Battery, Trips, Status, TopBar, BottomBar), live vs. static UI audit, Compose recomposition | **A**, **N** (Arch Diagram) |
+| [02-object-lifecycle-and-ownership.md](file:///C:/Users/Acer/AndroidStudioProjects/EV_Dashboard/docs/technical_analysis/02-object-lifecycle-and-ownership.md) | 10-phase lifecycle model, deep dive on 13 object types (`MainActivity`, `DashboardViewModel`, `CarRepository`, domain repos, `Car`, `CarPropertyManager`, `CarPropertyEventCallback`, `CarPropertyValue`, `viewModelScope`/`Job`, `StateFlow`, `NavHostController`, Compose state, `collectAsState`), Activity recreation, **Mermaid Object Lifecycle Diagram** | **B**, **N** (Lifecycle Diagram) |
+| [03-aaos-architecture-and-car-connection.md](file:///C:/Users/Acer/AndroidStudioProjects/EV_Dashboard/docs/technical_analysis/03-aaos-architecture-and-car-connection.md) | App -> Car API -> `CarService` -> `VHAL` -> ECU architecture, **Mermaid Communication Architecture Diagram**, line-by-line `CarRepository.kt` connection/disconnection analysis, AAOS emulator runtime & ADB/Logcat workflow | **C**, **H**, **N** (AAOS Comm Diagram) |
+| [04-vehicle-properties-and-car-property-manager.md](file:///C:/Users/Acer/AndroidStudioProjects/EV_Dashboard/docs/technical_analysis/04-vehicle-properties-and-car-property-manager.md) | All 14 active `VehiclePropertyIds` constants (with verified hex & decimal IDs), Speed/Gear/Tyres/Check/Environment deep dives, Battery & HVAC non-implementation disclosure, `CarPropertyManager` API reference | **D**, **E** |
+| [05-mvvm-compose-coroutines-and-permissions.md](file:///C:/Users/Acer/AndroidStudioProjects/EV_Dashboard/docs/technical_analysis/05-mvvm-compose-coroutines-and-permissions.md) | MVVM + Compose UDF (Vehicle->UI & UI->Vehicle **Mermaid Diagrams**), factual Kotlin Coroutines & threading audit, `AndroidManifest.xml`, Gradle config, and AAOS permission tiers | **F**, **G** |
+| [06-end-to-end-execution-and-code-walkthrough.md](file:///C:/Users/Acer/AndroidStudioProjects/EV_Dashboard/docs/technical_analysis/06-end-to-end-execution-and-code-walkthrough.md) | 25-step chronological execution flow (`IMPLEMENTED` / `PARTIALLY IMPLEMENTED` / `NOT IMPLEMENTED`), **Mermaid Sequence Diagram**, complete file-by-file code walkthrough | **I**, **J**, **N** (Sequence Diagram) |
+| [07-technical-demonstration-script.md](file:///C:/Users/Acer/AndroidStudioProjects/EV_Dashboard/docs/technical_analysis/07-technical-demonstration-script.md) | 16-part technical presentation script for Junior AAOS Developer -> Senior Engineers (exact files, symbols, internal mechanics, speaking lines) | **K** |
+| [08-senior-developer-qa.md](file:///C:/Users/Acer/AndroidStudioProjects/EV_Dashboard/docs/technical_analysis/08-senior-developer-qa.md) | 38 Senior Developer Questions & Answers covering all AAOS, Car API, MVVM, Compose, Coroutines, lifecycle, and permission topics | **L** |
+| [09-one-page-revision-sheet.md](file:///C:/Users/Acer/AndroidStudioProjects/EV_Dashboard/docs/technical_analysis/09-one-page-revision-sheet.md) | High-density one-page technical revision sheet for rapid pre-demo/interview review | **M** |

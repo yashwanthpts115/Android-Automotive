@@ -126,3 +126,31 @@ val gearCallback = object : CarPropertyManager.CarPropertyEventCallback {
 manager.registerCallback(gearCallback, VehiclePropertyIds.CURRENT_GEAR, CarPropertyManager.SENSOR_RATE_ONCHANGE)
 manager.registerCallback(gearCallback, VehiclePropertyIds.GEAR_SELECTION, CarPropertyManager.SENSOR_RATE_ONCHANGE)
 ```
+
+---
+
+## 5. Additional Active VHAL Properties & API 35+ Subscription Pattern
+
+### Active Telemetry Properties in EV_Dashboard
+| Repository | VHAL Property IDs | Manifest Permission |
+| :--- | :--- | :--- |
+| `SpeedRepository` | `PERF_VEHICLE_SPEED` | `android.car.permission.CAR_SPEED` |
+| `TyrePressureRepository` | `TIRE_PRESSURE`, `TIRE_PRESSURE_DISPLAY_UNITS`, `CRITICALLY_LOW_TIRE_PRESSURE` | `android.car.permission.CAR_TIRES`, `READ_CAR_DISPLAY_UNITS` |
+| `VehicleCheckRepository` | `DOOR_POS`, `DOOR_LOCK`, `WINDOW_POS`, `HEADLIGHTS_STATE`, `SEAT_BELT_BUCKLED`, `PARKING_BRAKE_ON`, `BRAKE_PEDAL_COMPRESSION_PERCENTAGE` | `CONTROL_CAR_DOORS`, `CAR_EXTERIOR_LIGHTS`, `CONTROL_CAR_SEATS` |
+| `EnvironmentRepository` | `ENV_OUTSIDE_TEMPERATURE` | `android.car.permission.CAR_EXTERIOR_ENVIRONMENT` |
+
+### API 35 (`VANILLA_ICE_CREAM`) Callback Compatibility
+On Android 15+ (API 35+), `registerCallback`, `unregisterCallback`, and `CarPropertyValue.status` are deprecated in favor of `subscribePropertyEvents`, `unsubscribePropertyEvents`, and `propertyStatus`:
+
+```kotlin
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+    manager.subscribePropertyEvents(propertyId, sampleRate, callback)
+} else {
+    @Suppress("DEPRECATION")
+    manager.registerCallback(callback, propertyId, sampleRate)
+}
+```
+
+### Safe JVM Unit Testing
+Repository classes invoked in unmocked JVM unit tests should guard `android.util.Log` calls with `try { Log.d(...) } catch (_: RuntimeException) {}` and expose pure evaluation/formatting helpers (e.g., `evaluateDoorsLocked`, `formatTemperatureText`, `formatPressureText`).
+

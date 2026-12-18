@@ -17,10 +17,10 @@ import com.example.ev_dashboard.ui.theme.DriveDText
 
 @Composable
 fun StatusButton(
-    modifier: Modifier,
+    modifier: Modifier ,
     text: String = "ALL SYSTEMS OK",
     textColor: Color = DriveDText,
-    backgroundColor: Color = Color(0xFF1B3D3B)
+    backgroundColor: Color = Color(0xFF1B3D3B),
 ) {
     Box(
         modifier = modifier

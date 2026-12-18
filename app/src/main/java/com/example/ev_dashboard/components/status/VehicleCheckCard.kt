@@ -13,32 +13,43 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.ev_dashboard.R
 import com.example.ev_dashboard.ui.theme.CurrentSpeedTextCLR
 import com.example.ev_dashboard.ui.theme.DarkMidnightBlue
 import com.example.ev_dashboard.ui.theme.DriveDText
+import com.example.ev_dashboard.ui.theme.StatusHealthyBadgeBg
+import com.example.ev_dashboard.ui.theme.WarningBadgeBackground
+import com.example.ev_dashboard.ui.theme.WarningTextRed
 
 data class VehicleCheckItem(
     val label: String,
     val status: String,
     val statusColor: Color = DriveDText,
+    val isWarning: Boolean = false,
 )
 
 @Composable
 fun VehicleCheckCard(
-    modifier: Modifier,
-    systemStatusText: String = "ALL SYSTEMS OK",
+    modifier: Modifier = Modifier,
+    systemStatusText: String? = null,
     items: List<VehicleCheckItem> = listOf(
         VehicleCheckItem("Doors & windows", "Closed"),
         VehicleCheckItem("Exterior lights", "Auto"),
         VehicleCheckItem("Seat belts", "Fastened"),
         VehicleCheckItem("Brake system", "Normal"),
-    )
+    ),
 ) {
+    val hasWarnings = items.any { it.isWarning || it.statusColor != DriveDText }
+    val resolvedStatusText = systemStatusText ?: if (hasWarnings) {
+        "ATTENTION REQUIRED"
+    } else {
+        "ALL SYSTEMS OK"
+    }
+    val pillTextColor = if (hasWarnings) WarningTextRed else DriveDText
+    val pillBackgroundColor = if (hasWarnings) WarningBadgeBackground else StatusHealthyBadgeBg
+
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
@@ -48,7 +59,7 @@ fun VehicleCheckCard(
     ) {
         Column {
             Text(
-                text = stringResource(R.string.vehicle_check_title),
+                text = "VEHICLE CHECK",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
                 color = CurrentSpeedTextCLR
@@ -58,7 +69,9 @@ fun VehicleCheckCard(
 
             StatusButton(
                 modifier = Modifier,
-                text = systemStatusText
+                text = resolvedStatusText,
+                textColor = pillTextColor,
+                backgroundColor = pillBackgroundColor,
             )
         }
 
@@ -67,12 +80,12 @@ fun VehicleCheckCard(
         Column(
             modifier = Modifier.fillMaxWidth()
         ) {
-            items.forEach { (label, status, statusColor) ->
+            items.forEach { item ->
                 VehicleStatusRow(
                     modifier = Modifier,
-                    label = label,
-                    status = status,
-                    statusColor = statusColor,
+                    label = item.label,
+                    status = item.status,
+                    statusColor = item.statusColor,
                     showDivider = true
                 )
             }

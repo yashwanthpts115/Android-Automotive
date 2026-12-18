@@ -92,30 +92,6 @@ class GearRepository {
         carPropertyManager = null
     }
 
-    fun getGear(): DriveMode {
-        val manager = carPropertyManager
-        if (manager != null) {
-            try {
-                if (manager.isPropertyAvailable(VehiclePropertyIds.CURRENT_GEAR, VehicleAreaType.VEHICLE_AREA_TYPE_GLOBAL)) {
-                    val rawVal = manager.getIntProperty(VehiclePropertyIds.CURRENT_GEAR, VehicleAreaType.VEHICLE_AREA_TYPE_GLOBAL)
-                    val gear = mapRawToDriveMode(rawVal)
-                    _currentGear.value = gear
-                    Log.d(TAG, "getGear() retrieved VHAL CURRENT_GEAR: ${gear.label}")
-                    return gear
-                } else if (manager.isPropertyAvailable(VehiclePropertyIds.GEAR_SELECTION, VehicleAreaType.VEHICLE_AREA_TYPE_GLOBAL)) {
-                    val rawVal = manager.getIntProperty(VehiclePropertyIds.GEAR_SELECTION, VehicleAreaType.VEHICLE_AREA_TYPE_GLOBAL)
-                    val gear = mapRawToDriveMode(rawVal)
-                    _currentGear.value = gear
-                    Log.d(TAG, "getGear() retrieved VHAL GEAR_SELECTION: ${gear.label}")
-                    return gear
-                }
-            } catch (e: Exception) {
-                Log.e(TAG, "Error in getGear(): ${e.message}", e)
-            }
-        }
-        return _currentGear.value
-    }
-
     fun setGear(targetMode: DriveMode) {
         val manager = carPropertyManager
         val rawCode = mapDriveModeToRaw(targetMode)
@@ -144,7 +120,7 @@ class GearRepository {
                 VehicleAreaType.VEHICLE_AREA_TYPE_GLOBAL,
                 rawCode
             )
-        } catch (e: SecurityException) {
+        } catch (_: SecurityException) {
             Log.w(TAG, "SecurityException on setProperty: CONTROL_CAR_POWERTRAIN permission required by vehicle hardware. State unchanged.")
         } catch (e: Exception) {
             Log.e(TAG, "VHAL setProperty failed: ${e.message}. State unchanged.", e)
